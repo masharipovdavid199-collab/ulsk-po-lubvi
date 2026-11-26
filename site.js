@@ -1,0 +1,87 @@
+(function () {
+  'use strict';
+
+  const config = window.contestSiteConfig;
+  if (!config) return;
+
+  document.querySelectorAll('[data-partner]').forEach((heading) => {
+    const url = config.partners[heading.dataset.partner];
+    if (!url) return;
+
+    const link = document.createElement('a');
+    link.className = 'partner-link';
+    link.href = url;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.append(...heading.childNodes);
+    heading.append(link);
+  });
+
+  const frame = document.querySelector('[data-recap]');
+  const source = config.film.source;
+  if (!frame || !source?.src) return;
+
+  let src;
+  try {
+    src = new URL(source.src, document.baseURI);
+  } catch {
+    return;
+  }
+  const vkHosts = ['vk.com', 'vk.ru', 'vkvideo.ru'];
+  const isVk = source.type === 'vk' && vkHosts.includes(src.hostname)
+    && src.pathname === '/video_ext.php';
+  const isRutube = source.type === 'rutube' && src.hostname === 'rutube.ru'
+    && src.pathname.startsWith('/play/embed/');
+  const isMp4 = source.type === 'mp4' && src.pathname.toLowerCase().endsWith('.mp4');
+  if (!isMp4 && !(src.protocol === 'https:' && (isVk || isRutube))) return;
+
+  const status = frame.querySelector('.recap-status');
+  const trigger = frame.querySelector('.recap-trigger');
+  const cover = frame.querySelector('.recap-cover');
+  const title = 'Итоговый фильм о конкурсе «Ульяновск — это по любви»';
+
+  if (config.film.poster) {
+    cover.addEventListener('error', () => { cover.hidden = true; }, { once: true });
+    cover.src = config.film.poster;
+    cover.hidden = false;
+  }
+  status.hidden = true;
+  trigger.hidden = false;
+
+  trigger.addEventListener('click', () => {
+    trigger.hidden = true;
+    status.hidden = true;
+
+    if (isMp4) {
+      const video = document.createElement('video');
+      video.controls = true;
+      video.playsInline = true;
+      video.preload = 'none';
+      video.poster = config.film.poster || '';
+      video.setAttribute('aria-label', title);
+      video.addEventListener('error', () => {
+        video.remove();
+        trigger.hidden = false;
+        status.textContent = 'Видео не загрузилось. Попробуйте ещё раз.';
+        status.classList.add('is-error');
+        status.hidden = false;
+        trigger.focus();
+      }, { once: true });
+      video.src = src.href;
+      frame.append(video);
+      video.focus();
+      video.play().catch(() => { /* Native controls remain available. */ });
+      return;
+    }
+
+    src.searchParams.delete('autoplay');
+    src.searchParams.delete('autoStart');
+    const embed = document.createElement('iframe');
+    embed.src = src.href;
+    embed.title = title;
+    embed.allow = 'fullscreen; picture-in-picture; encrypted-media';
+    embed.allowFullscreen = true;
+    frame.append(embed);
+    embed.focus();
+  });
+}());

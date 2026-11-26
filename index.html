@@ -130,12 +130,12 @@ section{scroll-margin-top:84px;}
 .menu a{text-decoration:none;color:var(--muted);transition:color .15s;}
 .menu a:hover{color:var(--brand);}
 
-@media(max-width:760px){
+@media(max-width:980px){
   .hdr-in{flex-wrap:wrap;gap:9px 16px;padding:10px 20px;}
   .menu{flex:0 0 100%;order:3;gap:6px 18px;font-size:13px;}
-  .hero{padding-top:34px;}
   section{scroll-margin-top:120px;}
 }
+@media(max-width:430px){section{scroll-margin-top:145px;}}
 
 
 .btn{
@@ -201,6 +201,26 @@ section{scroll-margin-top:84px;}
   .stat-v{font-size:clamp(1.35rem,6vw,1.7rem);}
 }
 .stat-l{margin-left:0;}
+.project-copy{display:grid;gap:14px;max-width:76ch;color:var(--muted);}
+.project-copy strong,.project-copy h2,.project-copy h3{color:var(--ink);}
+.head.project-copy h2{margin-bottom:0;}
+.project-stats{max-width:950px;margin:28px 0;}
+.project-stats .stat-v{font-size:clamp(1.35rem,3.2vw,2.2rem);}
+.project-stats .stat:nth-child(2) .stat-v{color:var(--ink);}
+.project-stats .stat:nth-child(3) .stat-v{color:var(--accent);}
+.recap-frame{position:relative;display:grid;place-items:center;aspect-ratio:16/9;
+  max-width:950px;overflow:hidden;border-radius:var(--r);background:#0b1124;color:white;}
+.recap-frame [hidden]{display:none;}
+.recap-frame video,.recap-frame iframe,.recap-trigger,.recap-cover{
+  position:absolute;inset:0;width:100%;height:100%;border:0;}
+.recap-frame video,.recap-cover{object-fit:contain;}
+.recap-trigger{padding:0 10px clamp(12px,3vw,32px);display:grid;justify-items:center;align-content:end;
+  background:transparent;color:inherit;cursor:pointer;font:inherit;}
+.recap-trigger:focus-visible{outline-offset:-5px;outline-color:white;}
+.recap-trigger .btn{position:relative;}
+.recap-trigger:hover .btn,.recap-trigger:focus-visible .btn{filter:brightness(1.12);}
+.recap-status{padding:0 20px;text-align:center;}
+.recap-status.is-error{position:absolute;inset:auto 0 10px;pointer-events:none;}
 .results-grid,.awards-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;}
 @media(min-width:620px){.awards-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
 @media(min-width:850px){.results-grid{grid-template-columns:repeat(3,minmax(0,1fr));}}
@@ -219,6 +239,9 @@ section{scroll-margin-top:84px;}
 .partner .category{color:var(--muted);font-size:13px;font-weight:600;}
 .partner .category{margin-bottom:-7px;}
 .partner h3{margin-bottom:1px;}
+.partner-link{color:inherit;text-decoration:underline;text-decoration-color:var(--brand-line);
+  text-decoration-thickness:1px;text-underline-offset:4px;transition:color .15s,text-decoration-color .15s;}
+.partner-link:hover,.partner-link:focus-visible{color:var(--brand);text-decoration-color:var(--brand);}
 .award-list{margin:0;display:grid;gap:10px;}
 .award-list div{border-top:1px solid var(--line);padding-top:10px;}
 .award-list dt{font-size:15px;font-weight:700;}
@@ -309,6 +332,8 @@ alt="" />
       </span>
     </a>
     <nav class="menu" aria-label="Разделы страницы">
+      <a href="#about">О проекте</a>
+      <a href="#recap">Как это было</a>
       <a href="#winners">Победители</a>
       <a href="#partners">Партнёры</a>
       <a href="#ceremony">Награждение</a>
@@ -401,6 +426,49 @@ alt="" />
     </div>
   </section>
 
+  <section class="band band-soft" id="about" aria-labelledby="about-heading">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="about-heading">О проекте</h2>
+      </div>
+      <div class="project-copy">
+        <p>У каждого свой Ульяновск. Любимые улицы, знакомые с детства места, семейные истории, люди и воспоминания. Всё то, что делает родной город особенным.</p>
+        <p>«Ульяновск — это по любви» — творческий проект, направленный на популяризацию истории, культуры и достопримечательностей Ульяновска и Ульяновской области через личные истории жителей.</p>
+        <p>Идея проекта принадлежит Елене Владимировне Ежовой. Она предложила провести конкурс видеороликов, в котором каждый сможет показать родной город таким, каким видит и чувствует его сам. Инициатива получила поддержку губернатора Ульяновской области Алексея Русских и была реализована совместно с АНО «Счастливый регион».</p>
+        <p>Наша главная цель — объединить людей, раскрыть творческий потенциал жителей, укрепить любовь к родному краю и показать его красоту, уникальность и возможности.</p>
+        <p>В 2026 году состоялся первый конкурс, объединивший жителей, представителей бизнеса и общественные организации.</p>
+      </div>
+      <dl class="stats project-stats" aria-label="Итоги первого конкурса">
+        <div class="stat"><dt class="stat-v num">122</dt><dd class="stat-l">конкурсные работы</dd></div>
+        <div class="stat"><dt class="stat-v num">15</dt><dd class="stat-l">награждённых участников</dd></div>
+        <div class="stat"><dt class="stat-v num">Более 300 000 ₽</dt><dd class="stat-l">общий призовой фонд</dd></div>
+      </dl>
+      <div class="project-copy">
+        <p>Мы стремимся сделать проект ежегодной традицией, поддерживать талантливых авторов, развивать новые творческие инициативы и объединять людей, которым небезразлично будущее родного края.</p>
+        <p>Ведь будущее города создают люди, которые его любят.</p>
+        <p><strong>Давайте гордиться своим городом и говорить о нём вслух!</strong></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="recap" aria-labelledby="recap-heading">
+    <div class="wrap">
+      <div class="head project-copy">
+        <h2 id="recap-heading">Как это было</h2>
+        <h3>От идеи до воплощения</h3>
+        <p>Как появился конкурс, какие истории рассказали участники и каким стал первый год проекта? В итоговом видеоролике мы собрали самые яркие моменты конкурса, интервью с победителями и организаторами, кадры конкурсных работ и торжественной церемонии награждения.</p>
+        <p>Это история о людях, которые любят свой город и готовы говорить об этом вслух.</p>
+      </div>
+      <div class="recap-frame" data-recap>
+        <p class="recap-status" role="status">Скоро здесь появится итоговый фильм о конкурсе</p>
+        <button class="recap-trigger" type="button" hidden>
+          <img class="recap-cover" alt="" loading="lazy" decoding="async" hidden>
+          <span class="btn btn-primary"><span aria-hidden="true">▶</span> Смотреть итоговый фильм</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
   <div class="wrap summary-band">
     <dl class="stats" aria-label="Конкурс в цифрах">
       <div class="stat"><dt class="stat-v num">132</dt><dd class="stat-l">заявки поступили на конкурс</dd></div>
@@ -470,7 +538,7 @@ alt="" />
           <article class="partner nomination-slide has-video">
             <div class="nomination-info">
               <p class="category">Ресторан</p>
-              <h3>«Гопак»</h3>
+              <h3 data-partner="gopak">«Гопак»</h3>
               <dl class="award-list">
                 <div><dt>Авторский обед с бренд-шефом · 10 000 ₽</dt><dd>Валерий Юрьевич Шунин</dd></div>
               </dl>
@@ -483,7 +551,7 @@ alt="" />
           <article class="partner nomination-slide has-video">
             <div class="nomination-info">
               <p class="category">Сеть фитнес-клубов</p>
-              <h3>ULTRA</h3>
+              <h3 data-partner="ultra">ULTRA</h3>
               <dl class="award-list">
                 <div><dt>Абонемент в фитнес-клуб</dt><dd>Оксана Александровна Фридман</dd></div>
               </dl>
@@ -496,7 +564,7 @@ alt="" />
           <article class="partner nomination-slide has-video">
             <div class="nomination-info">
               <p class="category">Благотворительный фонд</p>
-              <h3>«ЗА СВОИХ»</h3>
+              <h3 data-partner="za-svoih">«ЗА СВОИХ»</h3>
               <dl class="award-list">
                 <div><dt>Туристическая палатка</dt><dd>Ольга Ивановна Чемерова</dd></div>
               </dl>
@@ -509,7 +577,7 @@ alt="" />
           <article class="partner nomination-slide has-video">
             <div class="nomination-info">
               <p class="category">Центр красоты</p>
-              <h3>«Эфириум»</h3>
+              <h3 data-partner="efirium">«Эфириум»</h3>
               <dl class="award-list">
                 <div><dt>Сертификат на 15 000 ₽</dt><dd>Дарья Артёмовна Семёнычева</dd></div>
               </dl>
@@ -522,7 +590,7 @@ alt="" />
           <article class="partner nomination-slide has-video">
             <div class="nomination-info">
               <p class="category">Стоматологическая клиника</p>
-              <h3>ELARUM</h3>
+              <h3 data-partner="elarum">ELARUM</h3>
               <dl class="award-list">
                 <div><dt>Отбеливание ZOOM 4 · 47 000 ₽</dt><dd>Никита Андреевич Медведев</dd></div>
               </dl>
@@ -535,7 +603,7 @@ alt="" />
           <article class="partner nomination-slide has-video">
             <div class="nomination-info">
               <p class="category">Магазин техники</p>
-              <h3>RE:bro</h3>
+              <h3 data-partner="rebro">RE:bro</h3>
               <dl class="award-list">
                 <div><dt>AirPods Pro 2</dt><dd>Мария Николаевна Гурина</dd></div>
               </dl>
@@ -548,7 +616,7 @@ alt="" />
           <article class="partner nomination-slide has-video">
             <div class="nomination-info">
               <p class="category">Цветочный магазин</p>
-              <h3>«Город Цветов»</h3>
+              <h3 data-partner="gorod-cvetov">«Город Цветов»</h3>
               <dl class="award-list">
                 <div><dt>Авторский букет</dt><dd>Екатерина Владимировна Труфанова</dd></div>
               </dl>
@@ -561,7 +629,7 @@ alt="" />
           <article class="partner nomination-slide has-video">
             <div class="nomination-info">
               <p class="category">Клиника</p>
-              <h3>«Веснамед»</h3>
+              <h3 data-partner="vesnamed">«Веснамед»</h3>
               <dl class="award-list">
                 <div><dt>Сертификат на услуги клиники</dt><dd>Альберт Фергатович Тукаев</dd></div>
               </dl>
@@ -574,7 +642,7 @@ alt="" />
           <article class="partner nomination-slide has-video">
             <div class="nomination-info">
               <p class="category">Городское кафе</p>
-              <h3>«Вольсов»</h3>
+              <h3 data-partner="volsov">«Вольсов»</h3>
               <dl class="award-list">
                 <div><dt>Сертификат на 5 000 ₽</dt><dd>Ярослав Игоревич Бычков</dd></div>
               </dl>
@@ -587,7 +655,7 @@ alt="" />
           <article class="partner nomination-slide has-video">
             <div class="nomination-info">
               <p class="category">Городское кафе</p>
-              <h3>«Вольсов»</h3>
+              <h3 data-partner="volsov">«Вольсов»</h3>
               <dl class="award-list">
                 <div><dt>Авторский торт</dt><dd>Айрат Тимурович Байбиков</dd></div>
               </dl>
@@ -605,7 +673,7 @@ alt="" />
           <article class="partner extra-award">
             <div class="extra-award-info">
 
-              <h4>Министерство молодёжного развития Ульяновской области</h4>
+              <h4 data-partner="ministry">Министерство молодёжного развития Ульяновской области</h4>
               <dl class="award-list">
               <div><dt>Диплом победителя</dt><dd>Варвара Сергеевна Усова</dd></div>
               </dl>
@@ -618,7 +686,7 @@ alt="" />
           <article class="partner extra-award">
             <div class="extra-award-info">
               <p class="category">Организатор конкурса</p>
-              <h4>АНО «Счастливый регион»</h4>
+              <h4 data-partner="happy-region">АНО «Счастливый регион»</h4>
               <dl class="award-list">
               <div><dt>Диплом победителя и набор сувениров</dt><dd>Ольга Валерьевна Перунова</dd></div>
               </dl>
@@ -709,6 +777,8 @@ alt="" />
     <p class="f-fine">«Ульяновск — это по любви» · сезон 2026 · <a class="text-link" href="#top">Наверх ↑</a></p>
   </div>
 </footer>
+<script src="site-config.js" defer></script>
+<script src="site.js" defer></script>
 <script>
   document.querySelectorAll('[data-carousel]').forEach((carousel) => {
     const track = carousel.querySelector('[data-track]');
