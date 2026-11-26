@@ -1,6 +1,7 @@
 window.contestSiteConfig = {
   film: {
     poster: 'media/contest-recap.jpg',
+    aspectRatio: [9, 16],
     // Для заглушки задайте source: null. Для VK Видео или RUTUBE используйте
     // type 'vk' или 'rutube' и скопируйте в src адрес из кода встраивания.
     source: { type: 'mp4', src: 'media/contest-recap.mp4' },

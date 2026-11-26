@@ -39,6 +39,12 @@
   const trigger = frame.querySelector('.recap-trigger');
   const cover = frame.querySelector('.recap-cover');
   const title = 'Итоговый фильм о конкурсе «Ульяновск — это по любви»';
+  const setRatio = (width, height) => {
+    if (Number.isFinite(width) && Number.isFinite(height) && width > 0 && height > 0) {
+      frame.style.setProperty('--recap-ratio', `${width}/${height}`);
+    }
+  };
+  setRatio(...(config.film.aspectRatio || []));
 
   if (config.film.poster) {
     cover.addEventListener('error', () => { cover.hidden = true; }, { once: true });
@@ -59,6 +65,7 @@
       video.preload = 'none';
       video.poster = config.film.poster || '';
       video.setAttribute('aria-label', title);
+      video.addEventListener('loadedmetadata', () => setRatio(video.videoWidth, video.videoHeight), { once: true });
       video.addEventListener('error', () => {
         video.remove();
         trigger.hidden = false;

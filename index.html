@@ -208,8 +208,9 @@ section{scroll-margin-top:84px;}
 .project-stats .stat-v{font-size:clamp(1.35rem,3.2vw,2.2rem);}
 .project-stats .stat:nth-child(2) .stat-v{color:var(--ink);}
 .project-stats .stat:nth-child(3) .stat-v{color:var(--accent);}
-.recap-frame{position:relative;display:grid;place-items:center;aspect-ratio:16/9;
-  max-width:950px;overflow:hidden;border-radius:var(--r);background:#0b1124;color:white;}
+.recap-frame{position:relative;display:grid;place-items:center;aspect-ratio:var(--recap-ratio,9/16);
+  width:min(100%,calc(640px * var(--recap-ratio,9/16)));max-width:950px;
+  overflow:hidden;border-radius:var(--r);background:var(--surface-2);color:var(--ink);}
 .recap-frame [hidden]{display:none;}
 .recap-frame video,.recap-frame iframe,.recap-trigger,.recap-cover{
   position:absolute;inset:0;width:100%;height:100%;border:0;}
@@ -217,11 +218,12 @@ section{scroll-margin-top:84px;}
 .recap-trigger{padding:0 10px clamp(12px,3vw,32px);display:grid;justify-items:center;align-content:end;
   background:transparent;color:inherit;cursor:pointer;font:inherit;}
 .recap-trigger:focus-visible{outline-offset:-5px;outline-color:white;}
-.recap-trigger .btn{position:relative;}
+.recap-trigger .btn{position:relative;max-width:100%;white-space:normal;text-align:center;
+  padding-inline:clamp(12px,3vw,24px);font-size:clamp(.8rem,3.2vw,.9375rem);}
 .recap-trigger:hover .btn,.recap-trigger:focus-visible .btn{filter:brightness(1.12);}
 .recap-status{padding:0 20px;text-align:center;}
 .recap-status.is-error{position:absolute;inset:auto 0 10px;pointer-events:none;}
-.results-grid,.awards-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;}
+.results-grid,.awards-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-items:start;}
 @media(min-width:620px){.awards-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
 @media(min-width:850px){.results-grid{grid-template-columns:repeat(3,minmax(0,1fr));}}
 .result,.partner{min-width:0;border:1px solid var(--line);border-radius:var(--r);background:var(--ground);}
@@ -232,8 +234,8 @@ section{scroll-margin-top:84px;}
 .place{color:var(--brand);font-weight:800;font-size:13px;}
 .result h3,.partner h3{font-size:clamp(1.18rem,2.15vw,1.44rem);line-height:1.19;overflow-wrap:anywhere;}
 .result-prize{color:var(--muted);font-weight:700;}
-.player{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#0b1124;}
-@media(max-width:849px){.player.portrait{aspect-ratio:9/16;max-height:min(70vh,640px);}}
+.player{display:block;width:100%;height:auto;aspect-ratio:var(--player-ratio);object-fit:contain;}
+.player.portrait{width:min(100%,calc(640px * var(--player-ratio)));margin-inline:auto;}
 .text-link{color:var(--brand);font-weight:700;text-underline-offset:3px;}
 .partner{padding:23px 22px;display:flex;flex-direction:column;gap:12px;}
 .partner .category{color:var(--muted);font-size:13px;font-weight:600;}
@@ -255,14 +257,12 @@ section{scroll-margin-top:84px;}
 .nomination-info .award-list dd{font-size:15px;}
 @media(min-width:720px){
   .nomination-slide.has-video{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);}
-  .nomination-slide .player.portrait{aspect-ratio:16/9;max-height:none;}
 }
 .extra-awards{margin-top:42px;}
 .extra-awards h3{font-size:clamp(1.35rem,2.6vw,1.75rem);margin-bottom:16px;}
 .extra-awards h4{font-size:clamp(1.12rem,2.15vw,1.34rem);line-height:1.22;}
 .extra-award{padding:0;gap:0;overflow:hidden;}
 .extra-award-info{flex:1;display:grid;align-content:start;gap:12px;padding:23px 22px;}
-@media(min-width:620px){.extra-award .player.portrait{aspect-ratio:16/9;max-height:none;}}
 .ceremony-copy{display:grid;gap:14px;max-width:70ch;color:var(--muted);}
 .ceremony-galleries{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;margin-top:32px;max-width:850px;}
 @media(min-width:660px){.ceremony-galleries{grid-template-columns:repeat(2,minmax(0,1fr));}}
@@ -490,7 +490,7 @@ alt="" />
             <h3>Роман Евгеньевич Колганов</h3>
             <p class="result-prize">100 000 ₽</p>
           </div>
-          <video class="player" controls playsinline preload="none" poster="media/kolganov-roman.jpg"
+          <video class="player" style="--player-ratio:16/9" controls playsinline preload="none" poster="media/kolganov-roman.jpg"
             aria-label="Конкурсный ролик. Автор — Роман Евгеньевич Колганов">
             <source src="media/kolganov-roman.mp4" type="video/mp4">
           </video>
@@ -501,7 +501,7 @@ alt="" />
             <h3>Диана Евгеньевна Гуралевич</h3>
             <p class="result-prize">50 000 ₽</p>
           </div>
-          <video class="player portrait" controls playsinline preload="none" poster="media/guralevich-diana.jpg"
+          <video class="player portrait" style="--player-ratio:9/16" controls playsinline preload="none" poster="media/guralevich-diana.jpg"
             aria-label="Конкурсный ролик. Автор — Диана Евгеньевна Гуралевич">
             <source src="media/guralevich-diana.mp4" type="video/mp4">
           </video>
@@ -512,7 +512,7 @@ alt="" />
             <h3>Ольга Анатольевна Алмазова</h3>
             <p class="result-prize">25 000 ₽</p>
           </div>
-          <video class="player portrait" controls playsinline preload="none" poster="media/almazova-olga.jpg"
+          <video class="player portrait" style="--player-ratio:9/16" controls playsinline preload="none" poster="media/almazova-olga.jpg"
             aria-label="Конкурсный ролик. Автор — Ольга Анатольевна Алмазова">
             <source src="media/almazova-olga.mp4" type="video/mp4">
           </video>
@@ -543,7 +543,7 @@ alt="" />
                 <div><dt>Авторский обед с бренд-шефом · 10 000 ₽</dt><dd>Валерий Юрьевич Шунин</dd></div>
               </dl>
             </div>
-          <video class="player portrait" controls playsinline preload="none" poster="media/shunin-valeriy.jpg"
+          <video class="player portrait" style="--player-ratio:9/16" controls playsinline preload="none" poster="media/shunin-valeriy.jpg"
             aria-label="Конкурсный ролик. Автор — Валерий Юрьевич Шунин">
             <source src="media/shunin-valeriy.mp4" type="video/mp4">
           </video>
@@ -556,7 +556,7 @@ alt="" />
                 <div><dt>Абонемент в фитнес-клуб</dt><dd>Оксана Александровна Фридман</dd></div>
               </dl>
             </div>
-          <video class="player portrait" controls playsinline preload="none" poster="media/fridman-oksana.jpg"
+          <video class="player portrait" style="--player-ratio:9/16" controls playsinline preload="none" poster="media/fridman-oksana.jpg"
             aria-label="Конкурсный ролик. Автор — Оксана Александровна Фридман">
             <source src="media/fridman-oksana.mp4" type="video/mp4">
           </video>
@@ -569,7 +569,7 @@ alt="" />
                 <div><dt>Туристическая палатка</dt><dd>Ольга Ивановна Чемерова</dd></div>
               </dl>
             </div>
-          <video class="player" controls playsinline preload="none" poster="media/chemerova-olga.jpg"
+          <video class="player" style="--player-ratio:634/357" controls playsinline preload="none" poster="media/chemerova-olga.jpg"
             aria-label="Конкурсный ролик. Автор — Ольга Ивановна Чемерова">
             <source src="media/chemerova-olga.mp4" type="video/mp4">
           </video>
@@ -582,7 +582,7 @@ alt="" />
                 <div><dt>Сертификат на 15 000 ₽</dt><dd>Дарья Артёмовна Семёнычева</dd></div>
               </dl>
             </div>
-          <video class="player" controls playsinline preload="none" poster="media/semenycheva-darya.jpg"
+          <video class="player" style="--player-ratio:16/9" controls playsinline preload="none" poster="media/semenycheva-darya.jpg"
             aria-label="Конкурсный ролик. Автор — Дарья Артёмовна Семёнычева">
             <source src="media/semenycheva-darya.mp4" type="video/mp4">
           </video>
@@ -595,7 +595,7 @@ alt="" />
                 <div><dt>Отбеливание ZOOM 4 · 47 000 ₽</dt><dd>Никита Андреевич Медведев</dd></div>
               </dl>
             </div>
-          <video class="player" controls playsinline preload="none" poster="media/medvedev-nikita.jpg"
+          <video class="player" style="--player-ratio:16/9" controls playsinline preload="none" poster="media/medvedev-nikita.jpg"
             aria-label="Конкурсный ролик. Автор — Никита Андреевич Медведев">
             <source src="media/medvedev-nikita.mp4" type="video/mp4">
           </video>
@@ -608,7 +608,7 @@ alt="" />
                 <div><dt>AirPods Pro 2</dt><dd>Мария Николаевна Гурина</dd></div>
               </dl>
             </div>
-          <video class="player" controls playsinline preload="none" poster="media/gurina-mariya.jpg"
+          <video class="player" style="--player-ratio:16/9" controls playsinline preload="none" poster="media/gurina-mariya.jpg"
             aria-label="Конкурсный ролик. Автор — Мария Николаевна Гурина">
             <source src="media/gurina-mariya.mp4" type="video/mp4">
           </video>
@@ -621,7 +621,7 @@ alt="" />
                 <div><dt>Авторский букет</dt><dd>Екатерина Владимировна Труфанова</dd></div>
               </dl>
             </div>
-          <video class="player portrait" controls playsinline preload="none" poster="media/trufanova-ekaterina.jpg"
+          <video class="player portrait" style="--player-ratio:9/16" controls playsinline preload="none" poster="media/trufanova-ekaterina.jpg"
             aria-label="Конкурсный ролик. Автор — Екатерина Владимировна Труфанова">
             <source src="media/trufanova-ekaterina.mp4" type="video/mp4">
           </video>
@@ -634,7 +634,7 @@ alt="" />
                 <div><dt>Сертификат на услуги клиники</dt><dd>Альберт Фергатович Тукаев</dd></div>
               </dl>
             </div>
-          <video class="player portrait" controls playsinline preload="none" poster="media/tukaev-albert.jpg"
+          <video class="player portrait" style="--player-ratio:9/16" controls playsinline preload="none" poster="media/tukaev-albert.jpg"
             aria-label="Конкурсный ролик. Автор — Альберт Фергатович Тукаев">
             <source src="media/tukaev-albert.mp4" type="video/mp4">
           </video>
@@ -647,7 +647,7 @@ alt="" />
                 <div><dt>Сертификат на 5 000 ₽</dt><dd>Ярослав Игоревич Бычков</dd></div>
               </dl>
             </div>
-          <video class="player portrait" controls playsinline preload="none" poster="media/bychkov-yaroslav.jpg"
+          <video class="player portrait" style="--player-ratio:9/16" controls playsinline preload="none" poster="media/bychkov-yaroslav.jpg"
             aria-label="Конкурсный ролик. Автор — Ярослав Игоревич Бычков">
             <source src="media/bychkov-yaroslav.mp4" type="video/mp4">
           </video>
@@ -660,7 +660,7 @@ alt="" />
                 <div><dt>Авторский торт</dt><dd>Айрат Тимурович Байбиков</dd></div>
               </dl>
             </div>
-          <video class="player portrait" controls playsinline preload="none" poster="media/baybikov-ayrat.jpg"
+          <video class="player portrait" style="--player-ratio:9/16" controls playsinline preload="none" poster="media/baybikov-ayrat.jpg"
             aria-label="Конкурсный ролик. Автор — Айрат Тимурович Байбиков">
             <source src="media/baybikov-ayrat.mp4" type="video/mp4">
           </video>
@@ -678,7 +678,7 @@ alt="" />
               <div><dt>Диплом победителя</dt><dd>Варвара Сергеевна Усова</dd></div>
               </dl>
             </div>
-          <video class="player portrait" controls playsinline preload="none" poster="media/usova-varvara.jpg"
+          <video class="player portrait" style="--player-ratio:9/16" controls playsinline preload="none" poster="media/usova-varvara.jpg"
             aria-label="Конкурсный ролик. Автор — Варвара Сергеевна Усова">
             <source src="media/usova-varvara.mp4" type="video/mp4">
           </video>
@@ -691,7 +691,7 @@ alt="" />
               <div><dt>Диплом победителя и набор сувениров</dt><dd>Ольга Валерьевна Перунова</dd></div>
               </dl>
             </div>
-          <video class="player" controls playsinline preload="none" poster="media/perunova-olga.jpg"
+          <video class="player" style="--player-ratio:16/9" controls playsinline preload="none" poster="media/perunova-olga.jpg"
             aria-label="Конкурсный ролик. Автор — Ольга Валерьевна Перунова">
             <source src="media/perunova-olga.mp4" type="video/mp4">
           </video>
