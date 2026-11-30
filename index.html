@@ -208,6 +208,14 @@ section{scroll-margin-top:84px;}
 .project-stats .stat-v{font-size:clamp(1.35rem,3.2vw,2.2rem);}
 .project-stats .stat:nth-child(2) .stat-v{color:var(--ink);}
 .project-stats .stat:nth-child(3) .stat-v{color:var(--accent);}
+.recap-grid{display:grid;gap:28px 18px;max-width:950px;}
+.recap-part{min-width:0;}
+.recap-part-header{display:grid;gap:5px;margin-bottom:10px;}
+.recap-part-header h4{font-size:clamp(1.1rem,2vw,1.35rem);line-height:1.25;}
+@media(min-width:700px){
+  .recap-grid{grid-template-columns:repeat(3,minmax(0,1fr));}
+  .recap-part-header{min-height:4.4rem;align-content:start;}
+}
 .recap-frame{position:relative;display:grid;place-items:center;aspect-ratio:var(--recap-ratio,9/16);
   width:min(100%,calc(640px * var(--recap-ratio,9/16)));max-width:950px;
   overflow:hidden;border-radius:var(--r);background:var(--surface-2);color:var(--ink);}
@@ -456,15 +464,49 @@ alt="" />
       <div class="head project-copy">
         <h2 id="recap-heading">Как это было</h2>
         <h3>От идеи до воплощения</h3>
-        <p>Как появился конкурс, какие истории рассказали участники и каким стал первый год проекта? В итоговом видеоролике мы собрали самые яркие моменты конкурса, интервью с победителями и организаторами, кадры конкурсных работ и торжественной церемонии награждения.</p>
+        <p>Как появился конкурс, какие истории рассказали участники и каким стал первый год проекта? В итоговом фильме из трёх частей мы собрали самые яркие моменты конкурса, интервью с победителями и организаторами, кадры конкурсных работ и торжественной церемонии награждения.</p>
         <p>Это история о людях, которые любят свой город и готовы говорить об этом вслух.</p>
       </div>
-      <div class="recap-frame" data-recap>
-        <p class="recap-status" role="status">Скоро здесь появится итоговый фильм о конкурсе</p>
-        <button class="recap-trigger" type="button" hidden>
-          <img class="recap-cover" alt="" loading="lazy" decoding="async" hidden>
-          <span class="btn btn-primary"><span aria-hidden="true">▶</span> Смотреть итоговый фильм</span>
-        </button>
+      <div class="recap-grid">
+        <article class="recap-part">
+          <header class="recap-part-header">
+            <p class="place">Часть 1</p>
+            <h4 id="recap-title-1">Как родилась идея</h4>
+          </header>
+          <div class="recap-frame" data-recap="1" role="group" aria-labelledby="recap-title-1">
+            <p class="recap-status" role="status">Скоро здесь появится первая часть фильма</p>
+            <button class="recap-trigger" type="button" hidden>
+              <img class="recap-cover" alt="" loading="lazy" decoding="async" hidden>
+              <span class="btn btn-primary"><span aria-hidden="true">▶</span> Смотреть часть 1</span>
+            </button>
+          </div>
+        </article>
+        <article class="recap-part">
+          <header class="recap-part-header">
+            <p class="place">Часть 2</p>
+            <h4 id="recap-title-2">Первый конкурс и награждение</h4>
+          </header>
+          <div class="recap-frame" data-recap="2" role="group" aria-labelledby="recap-title-2">
+            <p class="recap-status" role="status">Скоро здесь появится вторая часть фильма</p>
+            <button class="recap-trigger" type="button" hidden>
+              <img class="recap-cover" alt="" loading="lazy" decoding="async" hidden>
+              <span class="btn btn-primary"><span aria-hidden="true">▶</span> Смотреть часть 2</span>
+            </button>
+          </div>
+        </article>
+        <article class="recap-part">
+          <header class="recap-part-header">
+            <p class="place">Часть 3</p>
+            <h4 id="recap-title-3">Истории лауреатов</h4>
+          </header>
+          <div class="recap-frame" data-recap="3" role="group" aria-labelledby="recap-title-3">
+            <p class="recap-status" role="status">Скоро здесь появится третья часть фильма</p>
+            <button class="recap-trigger" type="button" hidden>
+              <img class="recap-cover" alt="" loading="lazy" decoding="async" hidden>
+              <span class="btn btn-primary"><span aria-hidden="true">▶</span> Смотреть часть 3</span>
+            </button>
+          </div>
+        </article>
       </div>
     </div>
   </section>

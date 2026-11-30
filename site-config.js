@@ -1,10 +1,19 @@
 window.contestSiteConfig = {
-  film: {
-    poster: 'media/contest-recap.jpg',
-    aspectRatio: [9, 16],
-    // Для заглушки задайте source: null. Для VK Видео или RUTUBE используйте
-    // type 'vk' или 'rutube' и скопируйте в src адрес из кода встраивания.
-    source: { type: 'mp4', src: 'media/contest-recap.mp4' },
+  // Для заглушки задайте source: null. Для VK Видео или RUTUBE используйте
+  // type 'vk' или 'rutube' и скопируйте в src адрес из кода встраивания.
+  films: {
+    1: {
+      poster: 'media/contest-recap-1.jpg',
+      source: { type: 'mp4', src: 'media/contest-recap-1.mp4' },
+    },
+    2: {
+      poster: 'media/contest-recap-2.jpg',
+      source: { type: 'mp4', src: 'media/contest-recap-2.mp4' },
+    },
+    3: {
+      poster: 'media/contest-recap-3.jpg',
+      source: { type: 'mp4', src: 'media/contest-recap-3.mp4' },
+    },
   },
   partners: {
     gopak: 'https://korchmagopak.ru/',
